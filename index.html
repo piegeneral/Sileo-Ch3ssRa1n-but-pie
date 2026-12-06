@@ -304,7 +304,7 @@ html,body{background:var(--bg);color:var(--text)}body{font-family:-apple-system,
   function btn(p,act){
     return p.fileUrl?'<a class="get" href="'+esc(p.fileUrl)+'" target="_blank" rel="noopener">Download</a>':'<button class="get" disabled>Unavailable</button>';
   }
-  function icon(p,extra){var fallback=String(p.g||p.n||"?").charAt(0).toUpperCase();var content=p.icon?'<img src="'+esc(p.icon)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.classList.add(\'no-image\')">':'';return '<div class="ic '+(extra||'')+(p.icon?'':' no-image')+'" data-fallback="'+esc(fallback)+'" style="background-color:'+p.col+'">'+content+'</div>'}
+  function icon(p,extra){var fallback=String(p.g||p.n||"?").charAt(0).toUpperCase();var content=p.icon?'<img src="'+esc(p.icon)+'" alt="" loading="lazy" decoding="async" onerror="this.remove();this.parentNode.classList.add(\'no-image\')">':'';return '<div class="ic '+(extra||'')+(p.icon?'':' no-image')+'" data-fallback="'+esc(fallback)+'" style="background-color:'+p.col+'">'+content+'</div>'}
   function row(p,sub,act){
     return '<div class="row" data-id="'+p.id+'">'+icon(p)+'<div class="tx"><b>'+esc(p.n)+'</b><small>'+(sub||esc(p.a))+'</small><small>'+esc(p.v)+' · '+esc(REPOS[p.r]?REPOS[p.r].n:'Repository')+'</small></div>'+btn(p,act)+'</div>';
   }
