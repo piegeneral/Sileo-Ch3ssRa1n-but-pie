@@ -136,7 +136,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </div>
 
-<input id="importfile" type="file" accept=".deb,application/vnd.debian.binary-package" hidden><div class="dlg" id="dlg"><div class="dbox"><h3>Add Source</h3><p class="mu">Enter the URL of the source.</p><input id="surl" type="url" placeholder="https://" autocapitalize="off" autocorrect="off"><div class="drow"><button class="btn sec2" data-act="dcancel">Cancel</button><button class="btn" data-act="dadd">Add</button></div></div></div>
+<div class="dlg" id="dlg"><div class="dbox"><h3>Add Source</h3><p class="mu">Enter the URL of the source.</p><input id="surl" type="url" placeholder="https://" autocapitalize="off" autocorrect="off"><div class="drow"><button class="btn sec2" data-act="dcancel">Cancel</button><button class="btn" data-act="dadd">Add</button></div></div></div>
 
 <div id="black"><span>&#xF8FF;</span><div class="pbar"><i id="pfill"></i></div></div>
 
@@ -221,14 +221,13 @@ button{font:inherit;color:inherit;cursor:pointer}
       }
     }else if(t==='packages'){
       var ups=upIds(),ids=ORDER.filter(function(id){return S.inst[id]});
-      h+='<h1 class="lt">Packages<button class="import-btn" data-act="import">Import</button></h1>';
+      h+='<h1 class="lt">Packages</h1>';
       if(ups.length){
         h+='<div class="sec">Upgrades Available<button class="link" data-act="upall">Upgrade All</button></div>';
         h+=ups.map(function(id){return row(PKG[id],'Version '+PKG[id].v+' \u2192 '+UPG[id],'up')}).join('');
       }
       h+='<div class="sec">Installed ('+ids.length+')</div>'+ids.map(function(id){return row(PKG[id])}).join('');
-      var imported=ORDER.filter(function(id){return PKG[id].imported});
-      h+='<div class="sec">Imported previews ('+imported.length+')</div>'+(imported.length?imported.map(function(id){return row(PKG[id])}).join(''):'<p class="empty">Import a .deb file to preview it here.</p>');
+
     }else{
       h+='<h1 class="lt">Search</h1><div class="sb"><input id="q" type="search" placeholder="Search" value="'+esc(S.q)+'" autocapitalize="off" autocorrect="off"></div><div id="res"></div>';
     }
@@ -319,7 +318,6 @@ button{font:inherit;color:inherit;cursor:pointer}
     else if(a==='confirm'){runQueue();return}
     else if(a==='home'){S.repo=null}
     else if(a==='close'){closeDetail();return}
-    else if(a==='import'){$('#importfile').value='';$('#importfile').click();return}
     else if(a==='add'){$('#surl').value='';$('#dlg').classList.add('on');return}
     else if(a==='dcancel'){$('#dlg').classList.remove('on');return}
     else if(a==='dadd'){
@@ -334,7 +332,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     refresh();
   }
 
-  $('#importfile').addEventListener('change',function(e){
+  // Local-file import preview removed; sources are managed from the Sources tab.
+  /*
     var file=e.target.files&&e.target.files[0];
     if(!file)return;
     var base=file.name.replace(/\.deb$/i,'');
@@ -349,6 +348,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     PKG[id]=p;ORDER.unshift(id);S.tab='packages';S.repo=null;refresh();window.scrollTo(0,0);
   });
 
+  */
   document.addEventListener('click',function(e){
     var el=e.target.closest('[data-act]');
     if(el){act(el.getAttribute('data-act'),el.getAttribute('data-id'));return}
