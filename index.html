@@ -331,7 +331,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;fo
         var name=fields.Name||fields.Package, fileUrl='';
         if(fields.Filename){try{fileUrl=new URL(fields.Filename,base).href}catch(e){}}
         var id='repo'+idx+'_'+fields.Package, colors2=['#64748b','#0f766e','#7c3aed','#2563eb','#a16207'];
-        var iconUrl='';if(fields.Icon){try{iconUrl=new URL(fields.Icon,base).href}catch(e){}}if(fields.Package==='com.opa334.whitepointmodule'){iconUrl='https://opa334.github.io/depic/WhitePointModule/Resources/icon.png'}var p={id:id,packageId:fields.Package,icon:iconUrl,n:name,a:fields.Author||fields.Maintainer||'Unknown developer',d:fields.Description||'',v:fields.Version||'Unknown',s:fields.Section||'Other',r:idx,col:colors2[count%colors2.length],g:name.charAt(0).toUpperCase(),sys:false,price:0,fileUrl:fileUrl};
+        var iconUrl='';if(fields.Icon){try{iconUrl=new URL(fields.Icon,base).href}catch(e){}}var isWhitePoint=fields.Package==='com.opa334.whitepointmodule';if(isWhitePoint)iconUrl='';var p={id:id,packageId:fields.Package,icon:iconUrl,n:name,a:fields.Author||fields.Maintainer||'Unknown developer',d:fields.Description||'',v:fields.Version||'Unknown',s:fields.Section||'Other',r:idx,col:isWhitePoint?'#0f766e':colors2[count%colors2.length],g:name.charAt(0).toUpperCase(),sys:false,price:0,fileUrl:fileUrl};
         PKG[id]=p;ORDER.push(id);count++;
       });
       repo.count=count;repo.loading=false;
@@ -349,7 +349,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;fo
         blocks.forEach(function(block){
           var f={},last='';block.split('\n').forEach(function(line){if(/^\s/.test(line)&&last){f[last]+='\n'+line.trim();return}var m=line.match(/^([^:]+):\s*(.*)$/);if(m){last=m[1];f[last]=m[2]}});
           if(!f.Package)return;var n=f.Name||f.Package,fu='';if(f.Filename){try{fu=new URL(f.Filename,r.u).href}catch(e){}}
-          var id='repo'+idx+'_'+f.Package,iu='';if(f.Icon){try{iu=new URL(f.Icon,r.u).href}catch(e){}}if(f.Package==='com.opa334.whitepointmodule'){iu='https://opa334.github.io/depic/WhitePointModule/Resources/icon.png'}PKG[id]={id:id,packageId:f.Package,icon:iu,n:n,a:f.Author||f.Maintainer||'Unknown developer',d:f.Description||'',v:f.Version||'Unknown',s:f.Section||'Other',r:idx,col:'#64748b',g:n.charAt(0).toUpperCase(),sys:false,price:0,fileUrl:fu};ORDER.push(id);count++;
+          var id='repo'+idx+'_'+f.Package,iu='';if(f.Icon){try{iu=new URL(f.Icon,r.u).href}catch(e){}}var isWhitePoint=f.Package==='com.opa334.whitepointmodule';if(isWhitePoint)iu='';PKG[id]={id:id,packageId:f.Package,icon:iu,n:n,a:f.Author||f.Maintainer||'Unknown developer',d:f.Description||'',v:f.Version||'Unknown',s:f.Section||'Other',r:idx,col:isWhitePoint?'#0f766e':'#64748b',g:n.charAt(0).toUpperCase(),sys:false,price:0,fileUrl:fu};ORDER.push(id);count++;
         });r.count=count;r.loading=false;
       }catch(e){r.loading=false;r.error=e.message}
       render();
