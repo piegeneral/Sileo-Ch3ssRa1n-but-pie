@@ -33,6 +33,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .row{display:flex;align-items:center;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line)}
 .ic{width:62px;height:62px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:26px;flex:none;background-image:linear-gradient(160deg,rgba(255,255,255,.32),rgba(255,255,255,0))}
 .ic.big{width:90px;height:90px;font-size:40px;border-radius:20px}
+ .ic img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+ .ic.no-image::after{content:attr(data-fallback)}
 .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .tx b{font-size:18px;font-weight:600}
 .tx small{color:var(--dim);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -302,7 +304,7 @@ html,body{background:var(--bg);color:var(--text)}body{font-family:-apple-system,
   function btn(p,act){
     return p.fileUrl?'<a class="get" href="'+esc(p.fileUrl)+'" target="_blank" rel="noopener">Download</a>':'<button class="get" disabled>Unavailable</button>';
   }
-  function icon(p,extra){var content=p.icon?'<img src="'+esc(p.icon)+'" alt="" loading="lazy" onerror="this.remove()">':esc(p.g);return '<div class="ic '+(extra||'')+'" style="background-color:'+p.col+'">'+content+'</div>'}
+  function icon(p,extra){var fallback=String(p.g||p.n||"?").charAt(0).toUpperCase();var content=p.icon?'<img src="'+esc(p.icon)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.classList.add(\'no-image\')">':'';return '<div class="ic '+(extra||'')+(p.icon?'':' no-image')+'" data-fallback="'+esc(fallback)+'" style="background-color:'+p.col+'">'+content+'</div>'}
   function row(p,sub,act){
     return '<div class="row" data-id="'+p.id+'">'+icon(p)+'<div class="tx"><b>'+esc(p.n)+'</b><small>'+(sub||esc(p.a))+'</small><small>'+esc(p.v)+' · '+esc(REPOS[p.r]?REPOS[p.r].n:'Repository')+'</small></div>'+btn(p,act)+'</div>';
   }
