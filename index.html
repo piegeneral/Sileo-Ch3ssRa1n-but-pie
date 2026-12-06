@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chev{color:var(--dim);font-size:24px}
 .empty{text-align:center;color:var(--dim);padding:40px 20px}
 .get{border:0;background:var(--acc);color:#fff;font-size:16px;font-weight:700;border-radius:999px;height:32px;padding:0 16px;flex:none;display:inline-flex;align-items:center;min-width:64px;justify-content:center}
-.get.q{background:var(--card);color:var(--dim)}.get.rm{background:var(--card);color:#e8503a}.get.done{background:none;color:var(--dim);font-weight:600}
+.get.q{background:var(--card);color:var(--dim)}.get.rm{background:var(--card);color:#e8503a}.get.done{background:none;color:var(--dim);font-weight:600}.get:disabled{opacity:.72;cursor:default}.import-btn{border:0;background:var(--acc);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
 .sb{padding:0 18px 8px}
 .sb input{width:100%;border:0;border-radius:11px;background:var(--card);color:var(--text);font:inherit;font-size:17px;padding:10px 12px;outline:none;-webkit-appearance:none}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--bar);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:7px 0 calc(6px + var(--sab));z-index:20}
@@ -136,7 +136,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </div>
 
-<div class="dlg" id="dlg"><div class="dbox"><h3>Add Source</h3><p class="mu">Enter the URL of the source.</p><input id="surl" type="url" placeholder="https://" autocapitalize="off" autocorrect="off"><div class="drow"><button class="btn sec2" data-act="dcancel">Cancel</button><button class="btn" data-act="dadd">Add</button></div></div></div>
+<input id="importfile" type="file" accept=".deb,application/vnd.debian.binary-package" hidden><div class="dlg" id="dlg"><div class="dbox"><h3>Add Source</h3><p class="mu">Enter the URL of the source.</p><input id="surl" type="url" placeholder="https://" autocapitalize="off" autocorrect="off"><div class="drow"><button class="btn sec2" data-act="dcancel">Cancel</button><button class="btn" data-act="dadd">Add</button></div></div></div>
 
 <div id="black"><span>&#xF8FF;</span><div class="pbar"><i id="pfill"></i></div></div>
 
@@ -182,10 +182,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   function price(p){return p.price?'$'+p.price.toFixed(2):'Get'}
 
   function btn(p,act){
-    if(inQ(p.id))return '<button class="get q" data-act="unq" data-id="'+p.id+'">Queued</button>';
-    if(act==='up')return '<button class="get" data-act="up" data-id="'+p.id+'">Upgrade</button>';
-    if(S.inst[p.id])return p.sys?'<span class="get done">Installed</span>':'<button class="get rm" data-act="rm" data-id="'+p.id+'">Remove</button>';
-    return '<button class="get" data-act="get" data-id="'+p.id+'">'+price(p)+'</button>';
+    if(p.imported)return '<button class="get" type="button" disabled>Imported</button>';
+    return '<button class="get" type="button" disabled title="Downloads are disabled in this preview">Get</button>';
   }
   function row(p,sub,act){
     return '<div class="row" data-id="'+p.id+'"><div class="ic" style="background-color:'+p.col+'">'+esc(p.g)+'</div><div class="tx"><b>'+p.n+'</b><small>'+(sub||p.a)+'</small><small>'+p.v+' \u00b7 '+esc(REPOS[p.r].n)+'</small></div>'+btn(p,act)+'</div>';
@@ -223,7 +221,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       }
     }else if(t==='packages'){
       var ups=upIds(),ids=ORDER.filter(function(id){return S.inst[id]});
-      h+='<h1 class="lt">Packages</h1>';
+      h+='<h1 class="lt">Packages<button class="import-btn" data-act="import">Import</button></h1>';
       if(ups.length){
         h+='<div class="sec">Upgrades Available<button class="link" data-act="upall">Upgrade All</button></div>';
         h+=ups.map(function(id){return row(PKG[id],'Version '+PKG[id].v+' \u2192 '+UPG[id],'up')}).join('');
@@ -246,14 +244,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   function fillDetail(id){
     var p=PKG[id],r=REPOS[p.r];
     $('#sheet').innerHTML=
-      '<div class="dtop"><button class="dback" data-act="close">\u2039 '+esc(r.n)+'</button><span class="dmore">\u2022\u2022\u2022</span></div>'+
+      '<div class="dtop"><button class="dback" data-act="close">\u2039 '+esc(p.imported?'Local imports':r.n)+'</button><span class="dmore">\u2022\u2022\u2022</span></div>'+
       '<div class="dpk"><div class="ic" style="background-color:'+p.col+'">'+esc(p.g)+'</div><div class="tx"><b>'+p.n+'</b><small>'+p.a+'</small></div>'+btn(p)+'</div>'+
       '<div class="dbody">'+
         '<button class="dbtn">Package Description</button>'+
         '<button class="dbtn">Package Changelog</button>'+
         '<button class="dbtn">Must Read!</button>'+
         '<button class="dbtn">FAQ</button>'+
-        '<p class="dnote">Developer has decided to use Webview depictions</p>'+
+        '<p class="dnote">'+(p.imported?'Imported file preview only. The file is not opened, installed, or executed.':'Package preview only. Downloads and installation are disabled.')+'</p>'+
       '</div>';
   }
   function openDetail(id){S.detail=id;fillDetail(id);$('#sheet').scrollTop=0;$('#sheet').classList.add('open');document.body.style.overflow='hidden'}
@@ -318,6 +316,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     else if(a==='confirm'){runQueue();return}
     else if(a==='home'){S.repo=null}
     else if(a==='close'){closeDetail();return}
+    else if(a==='import'){$('#importfile').value='';$('#importfile').click();return}
     else if(a==='add'){$('#surl').value='';$('#dlg').classList.add('on');return}
     else if(a==='dcancel'){$('#dlg').classList.remove('on');return}
     else if(a==='dadd'){
@@ -331,6 +330,21 @@ button{font:inherit;color:inherit;cursor:pointer}
     else if(a==='done'){$('#modal').classList.remove('on');document.body.style.overflow=S.detail?'hidden':'';return}
     refresh();
   }
+
+  $('#importfile').addEventListener('change',function(e){
+    var file=e.target.files&&e.target.files[0];
+    if(!file)return;
+    var base=file.name.replace(/\.deb$/i,'');
+    var versionMatch=base.match(/_([0-9][^_]*)/);
+    var version=versionMatch?versionMatch[1]:'Imported';
+    var label=versionMatch?base.slice(0,versionMatch.index):base;
+    label=label.replace(/^.*\//,'').replace(/[._-]+/g,' ').trim().replace(/\b\w/g,function(c){return c.toUpperCase()});
+    if(!label)label='Imported package';
+    var id='local_'+Date.now();
+    var colors=['#64748b','#0f766e','#7c3aed','#2563eb','#a16207'];
+    var p={id:id,n:label,a:'Imported from Files',d:'Local package file preview. This website only displays the selected filename and does not open, install, or execute the package.',v:version,s:'Imported',r:0,col:colors[ORDER.length%colors.length],g:label.charAt(0).toUpperCase(),sys:false,price:0,imported:true,fileName:file.name};
+    PKG[id]=p;ORDER.unshift(id);S.tab='packages';S.repo=null;refresh();window.scrollTo(0,0);
+  });
 
   document.addEventListener('click',function(e){
     var el=e.target.closest('[data-act]');
