@@ -529,9 +529,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;fo
   document.addEventListener('click',function(e){
     var el=e.target.closest('[data-act]');
     if(el){act(el.getAttribute('data-act'),el.getAttribute('data-id'));return}
-    if(e.target.closest('a,button,input'))return;
     var tb=e.target.closest('[data-tab]');
     if(tb){S.tab=tb.getAttribute('data-tab');S.repo=null;closeDetail();render();window.scrollTo(0,0);return}
+    if(e.target.closest('a,button,input'))return;
     var rp=e.target.closest('[data-repo]');
     if(rp){S.repo=parseInt(rp.getAttribute('data-repo'),10);render();window.scrollTo(0,0);return}
     var rw=e.target.closest('.row[data-id],.bc[data-id]');
