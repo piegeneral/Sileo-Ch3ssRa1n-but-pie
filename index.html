@@ -186,7 +186,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     return '<button class="get" type="button" disabled title="Downloads are disabled in this preview">Get</button>';
   }
   function row(p,sub,act){
-    return '<div class="row" data-id="'+p.id+'"><div class="ic" style="background-color:'+p.col+'">'+esc(p.g)+'</div><div class="tx"><b>'+p.n+'</b><small>'+(sub||p.a)+'</small><small>'+p.v+' \u00b7 '+esc(REPOS[p.r].n)+'</small></div>'+btn(p,act)+'</div>';
+    return '<div class="row" data-id="'+p.id+'"><div class="ic" style="background-color:'+p.col+'">'+esc(p.g)+'</div><div class="tx"><b>'+esc(p.n)+'</b><small>'+(sub||esc(p.a))+'</small><small>'+esc(p.v)+' \u00b7 '+esc(p.imported?'Local import':REPOS[p.r].n)+'</small></div>'+btn(p,act)+'</div>';
   }
   function results(){
     var q=S.q.trim().toLowerCase();
@@ -227,6 +227,8 @@ button{font:inherit;color:inherit;cursor:pointer}
         h+=ups.map(function(id){return row(PKG[id],'Version '+PKG[id].v+' \u2192 '+UPG[id],'up')}).join('');
       }
       h+='<div class="sec">Installed ('+ids.length+')</div>'+ids.map(function(id){return row(PKG[id])}).join('');
+      var imported=ORDER.filter(function(id){return PKG[id].imported});
+      h+='<div class="sec">Imported previews ('+imported.length+')</div>'+(imported.length?imported.map(function(id){return row(PKG[id])}).join(''):'<p class="empty">Import a .deb file to preview it here.</p>');
     }else{
       h+='<h1 class="lt">Search</h1><div class="sb"><input id="q" type="search" placeholder="Search" value="'+esc(S.q)+'" autocapitalize="off" autocorrect="off"></div><div id="res"></div>';
     }
@@ -247,6 +249,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       '<div class="dtop"><button class="dback" data-act="close">\u2039 '+esc(p.imported?'Local imports':r.n)+'</button><span class="dmore">\u2022\u2022\u2022</span></div>'+
       '<div class="dpk"><div class="ic" style="background-color:'+p.col+'">'+esc(p.g)+'</div><div class="tx"><b>'+p.n+'</b><small>'+p.a+'</small></div>'+btn(p)+'</div>'+
       '<div class="dbody">'+
+        (p.imported?'<p style="margin:0 0 18px;color:var(--text);font-size:14px;word-break:break-word">File: '+esc(p.fileName)+'</p>':'')+
         '<button class="dbtn">Package Description</button>'+
         '<button class="dbtn">Package Changelog</button>'+
         '<button class="dbtn">Must Read!</button>'+
