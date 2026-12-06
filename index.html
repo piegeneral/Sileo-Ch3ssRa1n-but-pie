@@ -158,7 +158,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   async function addRepository(input){
     var url;
     try{url=new URL(input);if(url.protocol!=='https:'&&url.protocol!=='http:')throw Error()}catch(e){alert('Enter a valid repository URL including https://');return}
-    var base=url.href.replace(/\\/+$/,'')+'/', idx=REPOS.length;
+    var base=url.href.replace(/\/+$/,'')+'/', idx=REPOS.length;
     if(REPOS.some(function(r){return r.u===base})){alert('That repository is already added.');return}
     var colors=['#14b8a6','#8b5cf6','#f59e0b','#ef4444','#3b82f6'];
     var repo={n:url.hostname,u:base,c:colors[idx%colors.length],loading:true};
@@ -169,7 +169,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       var text=await response.text(), blocks=text.replace(/\r/g,'').split(/\n\n+/), count=0;
       blocks.forEach(function(block){
         var fields={},last='';
-        block.split('\n').forEach(function(line){if(/^\\s/.test(line)&&last){fields[last]+='\n'+line.trim();return}var m=line.match(/^([^:]+):\\s*(.*)$/);if(m){last=m[1];fields[last]=m[2]}});
+        block.split('\n').forEach(function(line){if(/^\s/.test(line)&&last){fields[last]+='\n'+line.trim();return}var m=line.match(/^([^:]+):\s*(.*)$/);if(m){last=m[1];fields[last]=m[2]}});
         if(!fields.Package)return;
         var name=fields.Name||fields.Package, fileUrl='';
         if(fields.Filename){try{fileUrl=new URL(fields.Filename,base).href}catch(e){}}
@@ -190,7 +190,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         var res=await fetch(new URL('Packages',r.u).href,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);
         var txt=await res.text(), blocks=txt.replace(/\r/g,'').split(/\n\n+/),count=0;
         blocks.forEach(function(block){
-          var f={},last='';block.split('\n').forEach(function(line){if(/^\\s/.test(line)&&last){f[last]+='\n'+line.trim();return}var m=line.match(/^([^:]+):\\s*(.*)$/);if(m){last=m[1];f[last]=m[2]}});
+          var f={},last='';block.split('\n').forEach(function(line){if(/^\s/.test(line)&&last){f[last]+='\n'+line.trim();return}var m=line.match(/^([^:]+):\s*(.*)$/);if(m){last=m[1];f[last]=m[2]}});
           if(!f.Package)return;var n=f.Name||f.Package,fu='';if(f.Filename){try{fu=new URL(f.Filename,r.u).href}catch(e){}}
           var id='repo'+idx+'_'+f.Package;PKG[id]={id:id,n:n,a:f.Author||'Unknown developer',d:f.Description||'',v:f.Version||'Unknown',s:f.Section||'Other',r:idx,col:'#64748b',g:n.charAt(0).toUpperCase(),sys:false,price:0,fileUrl:fu};ORDER.push(id);count++;
         });r.count=count;r.loading=false;
