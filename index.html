@@ -367,7 +367,7 @@ html,body{background:var(--bg);color:var(--text)}body{font-family:-apple-system,
     var meta=[['Version',p.v||'Unknown'],['Developer',p.a||'Unknown'],['Section',p.s||'Other'],['Repository',repoName],['Package ID',packageId]];
     $('#sheet').innerHTML=
       '<div class="dtop"><button class="dback" data-act="close">‹ '+esc(repoName)+'</button><span class="dmore">•••</span></div>'+
-      '<div class="dpk"><div class="ic" style="background-color:'+p.col+'">'+esc(p.g)+'</div><div class="tx"><b>'+esc(p.n)+'</b><small>'+esc(p.a||'Unknown developer')+'</small></div>'+btn(p)+'</div>'+
+      '<div class="dpk">'+icon(p)+'<div class="tx"><b>'+esc(p.n)+'</b><small>'+esc(p.a||'Unknown developer')+'</small></div>'+btn(p)+'</div>'+
       '<div class="dbody">'+
         '<section class="dsection"><h3>Description</h3><p>'+esc(description)+'</p></section>'+
         '<section class="dsection"><h3>Package Information</h3>'+meta.map(function(m){return '<div class="dmeta"><span>'+esc(m[0])+'</span><span>'+esc(m[1])+'</span></div>'}).join('')+'</section>'+
