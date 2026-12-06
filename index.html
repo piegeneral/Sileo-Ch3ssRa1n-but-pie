@@ -145,48 +145,70 @@ button{font:inherit;color:inherit;cursor:pointer}
   var $=function(s){return document.querySelector(s)};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var AV='data:image/jpeg;base64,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';
-  var REPOS=[
-    {n:'ch3ss repo',u:'repo.ch3ss.dev',c:'#14b8a6'},
-    {n:'Havoc',u:'havoc.app',c:'#8b5cf6'},
-    {n:'Chariz',u:'repo.chariz.com',c:'#f59e0b'},
-    {n:'Packix',u:'repo.packix.com',c:'#ef4444'},
-    {n:'BigBoss',u:'apt.thebigboss.org',c:'#3b82f6'}
-  ];
-  var RAW=[
-    ['boot','Bootstrap Essentials','ch3ss team','Core files for the package system','1.0.0','System',0,'#374151','B',1,0],
-    ['pm','Package Manager','ch3ss team','Installs and removes packages','2.4.0','System',0,'#0f766e','P',1,0],
-    ['loader','Tweak Loader','ch3ss team','Loads tweaks into apps','1.2.2','System',0,'#7c3aed','T',1,0],
-    ['appvault','AppVault','kn1ght','Hide and lock apps','2.2.0','Utilities',4,'#6366f1','A',0,4.99],
-    ['noctis','Noctis','b1shop','System-wide dark theme','5.0.0','Themes',4,'#334155','N',0,2.99],
-    ['lockglow','LockGlow','pawn','Lock screen animations','1.0.5','Themes',3,'#a855f7','L',0,1.99],
-    ['dockify','Dockify','b1shop','Customize your Dock','2.0.3','Tweaks',1,'#f97316','D',0,1.49],
-    ['colorpop','ColorPop','kn1ght','Colorful notification badges','1.2.0','Tweaks',2,'#ec4899','C',0,0.99],
-    ['statusplus','StatusPlus','b1shop','Show more in your status bar','1.4.2','Tweaks',1,'#10b981','S',0,0],
-    ['folderly','Folderly','kn1ght','Browse and edit every file on your device','4.0.1','Utilities',0,'#3b82f6','F',0,0],
-    ['termix','Termix','r00k','A fast, clean terminal app','2.1.0','Terminal Support',0,'#111827','>_',0,0],
-    ['bootlogo','BootLogo+','r00k','Use your own boot logo','1.1.0','Themes',0,'#6b7280','B',0,0],
-    ['quickmute','QuickMute','pawn','Mute with a double tap on the back','1.0.2','Tweaks',1,'#ef4444','Q',0,0],
-    ['batterybar','BatteryBar','r00k','Battery percentage in the status bar','3.3.1','Tweaks',2,'#22c55e','%',0,0.99],
-    ['swipeback','SwipeBack','pawn','Swipe from the edge to go back anywhere','1.8.0','Tweaks',3,'#06b6d4','<',0,0]
-  ];
-  var BAN=[['StatusPlus','#2aa7b7','#8fe3ea','S','statusplus'],['Noctis','#1e1b4b','#5b21b6','N','noctis'],['LockGlow','#be185d','#f9a8d4','L','lockglow'],['Dockify','#ea580c','#fcd34d','D','dockify']];
-  var HOT=['appvault','noctis','lockglow','dockify','colorpop','statusplus'];
+  var REPOS=[];
+  var RAW=[];
+  var BAN=[];
+  var HOT=[];
   var PKG={},ORDER=[];
   RAW.forEach(function(r){var p={id:r[0],n:r[1],a:r[2],d:r[3],v:r[4],s:r[5],r:r[6],col:r[7],g:r[8],sys:!!r[9],price:r[10]};PKG[p.id]=p;ORDER.push(p.id)});
-  var UPG={boot:'1.0.1',pm:'2.4.1',loader:'1.2.3'};
-  var S={tab:'featured',repo:null,q:'',inst:{boot:1,pm:1,loader:1},Q:[],detail:null};
+  var UPG={};
+  var S={tab:'featured',repo:null,q:'',inst:{},Q:[],detail:null};
+
+
+  async function addRepository(input){
+    var url;
+    try{url=new URL(input);if(url.protocol!=='https:'&&url.protocol!=='http:')throw Error()}catch(e){alert('Enter a valid repository URL including https://');return}
+    var base=url.href.replace(/\\/+$/,'')+'/', idx=REPOS.length;
+    if(REPOS.some(function(r){return r.u===base})){alert('That repository is already added.');return}
+    var colors=['#14b8a6','#8b5cf6','#f59e0b','#ef4444','#3b82f6'];
+    var repo={n:url.hostname,u:base,c:colors[idx%colors.length],loading:true};
+    REPOS.push(repo);$('#dlg').classList.remove('on');S.tab='sources';S.repo=idx;render();
+    try{
+      var response=await fetch(new URL('Packages',base).href,{cache:'no-store'});
+      if(!response.ok)throw Error('Packages index returned HTTP '+response.status);
+      var text=await response.text(), blocks=text.replace(/\r/g,'').split(/\n\n+/), count=0;
+      blocks.forEach(function(block){
+        var fields={},last='';
+        block.split('\n').forEach(function(line){if(/^\\s/.test(line)&&last){fields[last]+='\n'+line.trim();return}var m=line.match(/^([^:]+):\\s*(.*)$/);if(m){last=m[1];fields[last]=m[2]}});
+        if(!fields.Package)return;
+        var name=fields.Name||fields.Package, fileUrl='';
+        if(fields.Filename){try{fileUrl=new URL(fields.Filename,base).href}catch(e){}}
+        var id='repo'+idx+'_'+fields.Package, colors2=['#64748b','#0f766e','#7c3aed','#2563eb','#a16207'];
+        var p={id:id,n:name,a:fields.Author||'Unknown developer',d:fields.Description||'',v:fields.Version||'Unknown',s:fields.Section||'Other',r:idx,col:colors2[count%colors2.length],g:name.charAt(0).toUpperCase(),sys:false,price:0,fileUrl:fileUrl};
+        PKG[id]=p;ORDER.push(id);count++;
+      });
+      repo.count=count;repo.loading=false;
+      try{localStorage.setItem('pie-sileo-sources',JSON.stringify(REPOS.map(function(r){return {n:r.n,u:r.u,c:r.c}})))}catch(e){}
+      render();
+    }catch(e){REPOS.splice(idx,1);S.repo=null;render();alert('Could not read this repository. It may block browser access (CORS), or may not publish a plain Packages index. '+e.message)}
+  }
+  function loadSavedSources(){
+    try{var saved=JSON.parse(localStorage.getItem('pie-sileo-sources')||'[]');saved.forEach(function(r){REPOS.push(r)})}catch(e){}
+    REPOS.forEach(function(r){r.loading=true});
+    REPOS.forEach(async function(r,idx){
+      try{
+        var res=await fetch(new URL('Packages',r.u).href,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);
+        var txt=await res.text(), blocks=txt.replace(/\r/g,'').split(/\n\n+/),count=0;
+        blocks.forEach(function(block){
+          var f={},last='';block.split('\n').forEach(function(line){if(/^\\s/.test(line)&&last){f[last]+='\n'+line.trim();return}var m=line.match(/^([^:]+):\\s*(.*)$/);if(m){last=m[1];f[last]=m[2]}});
+          if(!f.Package)return;var n=f.Name||f.Package,fu='';if(f.Filename){try{fu=new URL(f.Filename,r.u).href}catch(e){}}
+          var id='repo'+idx+'_'+f.Package;PKG[id]={id:id,n:n,a:f.Author||'Unknown developer',d:f.Description||'',v:f.Version||'Unknown',s:f.Section||'Other',r:idx,col:'#64748b',g:n.charAt(0).toUpperCase(),sys:false,price:0,fileUrl:fu};ORDER.push(id);count++;
+        });r.count=count;r.loading=false;
+      }catch(e){r.loading=false;r.error=e.message}
+      render();
+    });
+  }
 
   function inQ(id){for(var i=0;i<S.Q.length;i++)if(S.Q[i].id===id)return S.Q[i];return null}
-  function repoCount(i){return i<5?ORDER.filter(function(id){return PKG[id].r===i}).length+(i?60+i*37:42):(REPOS[i].cnt||0)}
+  function repoCount(i){return ORDER.filter(function(id){return PKG[id].r===i}).length}
   function upIds(){return Object.keys(UPG).filter(function(id){return S.inst[id]&&PKG[id].v!==UPG[id]})}
   function price(p){return p.price?'$'+p.price.toFixed(2):'Get'}
 
   function btn(p,act){
-    if(p.imported)return '<button class="get" type="button" disabled>Imported</button>';
-    return '<button class="get" type="button" disabled title="Downloads are disabled in this preview">Get</button>';
+    return p.fileUrl?'<a class="get" href="'+esc(p.fileUrl)+'" target="_blank" rel="noopener">Download</a>':'<button class="get" disabled>Unavailable</button>';
   }
   function row(p,sub,act){
-    return '<div class="row" data-id="'+p.id+'"><div class="ic" style="background-color:'+p.col+'">'+esc(p.g)+'</div><div class="tx"><b>'+esc(p.n)+'</b><small>'+(sub||esc(p.a))+'</small><small>'+esc(p.v)+' \u00b7 '+esc(p.imported?'Local import':REPOS[p.r].n)+'</small></div>'+btn(p,act)+'</div>';
+    return '<div class="row" data-id="'+p.id+'"><div class="ic" style="background-color:'+p.col+'">'+esc(p.g)+'</div><div class="tx"><b>'+esc(p.n)+'</b><small>'+(sub||esc(p.a))+'</small><small>'+esc(p.v)+' \u00b7 '+esc(REPOS[p.r]?REPOS[p.r].n:'Repository')+'</small></div>'+btn(p,act)+'</div>';
   }
   function results(){
     var q=S.q.trim().toLowerCase();
@@ -321,11 +343,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     else if(a==='add'){$('#surl').value='';$('#dlg').classList.add('on');return}
     else if(a==='dcancel'){$('#dlg').classList.remove('on');return}
     else if(a==='dadd'){
-      var v=$('#surl').value.trim().replace(/^https?:\/\//i,'').replace(/\/+$/,'');
-      if(!v)return;
-      var cols=['#14b8a6','#8b5cf6','#f59e0b','#ef4444','#3b82f6','#ec4899'];
-      REPOS.push({n:v.split('/')[0],u:v,c:cols[REPOS.length%cols.length],cnt:12+Math.floor(Math.random()*180)});
-      $('#dlg').classList.remove('on');S.tab='sources';S.repo=null;
+      addRepository($('#surl').value.trim());return;
     }
     else if(a==='respring'){respring();return}
     else if(a==='done'){$('#modal').classList.remove('on');document.body.style.overflow=S.detail?'hidden':'';return}
@@ -361,6 +379,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   });
 
   render();
+  loadSavedSources();
 })();
 </script>
 </body>
