@@ -267,15 +267,15 @@ button{font:inherit;color:inherit;cursor:pointer}
   function fillDetail(id){
     var p=PKG[id],r=REPOS[p.r];
     $('#sheet').innerHTML=
-      '<div class="dtop"><button class="dback" data-act="close">\u2039 '+esc(p.imported?'Local imports':r.n)+'</button><span class="dmore">\u2022\u2022\u2022</span></div>'+
+      '<div class="dtop"><button class="dback" data-act="close">\u2039 '+esc(r?r.n:'Source')+'</button><span class="dmore">\u2022\u2022\u2022</span></div>'+
       '<div class="dpk"><div class="ic" style="background-color:'+p.col+'">'+esc(p.g)+'</div><div class="tx"><b>'+p.n+'</b><small>'+p.a+'</small></div>'+btn(p)+'</div>'+
       '<div class="dbody">'+
-        (p.imported?'<p style="margin:0 0 18px;color:var(--text);font-size:14px;word-break:break-word">File: '+esc(p.fileName)+'</p>':'')+
+        
         '<button class="dbtn">Package Description</button>'+
         '<button class="dbtn">Package Changelog</button>'+
         '<button class="dbtn">Must Read!</button>'+
         '<button class="dbtn">FAQ</button>'+
-        '<p class="dnote">'+(p.imported?'Imported file preview only. The file is not opened, installed, or executed.':'Package preview only. Downloads and installation are disabled.')+'</p>'+
+        '<p class="dnote">Download only. This website does not install or execute packages.</p>'+
       '</div>';
   }
   function openDetail(id){S.detail=id;fillDetail(id);$('#sheet').scrollTop=0;$('#sheet').classList.add('open');document.body.style.overflow='hidden'}
