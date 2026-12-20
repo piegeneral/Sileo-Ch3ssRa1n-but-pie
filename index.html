@@ -314,6 +314,28 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;fo
   var S={tab:'featured',repo:null,q:'',inst:{boot:1,pm:1,loader:1},Q:[],detail:null};
 
 
+  function handleSourceHandoff(){
+    var params=new URLSearchParams(window.location.search);
+    var incoming=params.get('source')||params.get('sileo_source')||'';
+    if(!incoming)return;
+    // Remove the handoff parameter so refreshing the page does not import it twice.
+    try{
+      var clean=new URL(window.location.href);
+      clean.searchParams.delete('source');
+      clean.searchParams.delete('sileo_source');
+      window.history.replaceState({},'',clean.pathname+clean.hash);
+    }catch(e){}
+    var normalized;
+    try{normalized=parseRepositoryInput(incoming).href}catch(e){alert(e.message);return}
+    var existing=REPOS.some(function(r){return r.u===normalized});
+    if(existing){
+      S.tab='sources';S.repo=null;render();
+      alert('This source is already in Sileo by Pie.');
+      return;
+    }
+    addRepository(incoming);
+  }
+
   function parseRepositoryInput(input){
     var value=String(input||'').trim();
     var prefix='sileo://source/';
@@ -575,6 +597,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;fo
 
   render();
   loadSavedSources();
+  handleSourceHandoff();
 })();
 </script>
 </body>
