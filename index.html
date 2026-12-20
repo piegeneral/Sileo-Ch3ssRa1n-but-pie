@@ -308,6 +308,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;fo
   var BAN=[['StatusPlus','#2aa7b7','#8fe3ea','S','statusplus'],['Noctis','#1e1b4b','#5b21b6','N','noctis'],['LockGlow','#be185d','#f9a8d4','L','lockglow'],['Dockify','#ea580c','#fcd34d','D','dockify']];
   var HOT=['appvault','noctis','lockglow','dockify','colorpop','statusplus'];
 
+  // Set this after deploying cors-worker.js. Leave empty for direct repository fetches.
+  var CORS_WORKER_URL = '';
+
+  function repositoryFetchUrl(base, relativePath){
+    var target = new URL(relativePath, base);
+    var allowed = target.origin === 'https://verback2308.github.io' &&
+      target.pathname.indexOf('/repo/') === 0;
+    if(CORS_WORKER_URL && allowed){
+      var workerBase = CORS_WORKER_URL.replace(/\\/+$/,'') + '/';
+      return new URL(target.pathname.slice('/repo/'.length) + target.search, workerBase).href;
+    }
+    return target.href;
+  }
+
   var PKG={},ORDER=[];
   RAW.forEach(function(r){var p={id:r[0],n:r[1],a:r[2],d:r[3],v:r[4],s:r[5],r:r[6],col:r[7],g:r[8],sys:!!r[9],price:r[10]};PKG[p.id]=p;ORDER.push(p.id)});
   var UPG={boot:'1.0.1',pm:'2.4.1',loader:'1.2.3'};
@@ -371,7 +385,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;fo
     var repo={n:url.hostname,u:base,c:colors[idx%colors.length],loading:true};
     REPOS.push(repo);$('#dlg').classList.remove('on');S.tab='sources';S.repo=idx;render();
     try{
-      var response=await fetch(new URL('Packages',base).href,{cache:'no-store'});
+      var response=await fetch(repositoryFetchUrl(base,'Packages'),{cache:'no-store'});
       if(!response.ok)throw Error('Packages index returned HTTP '+response.status);
       var text=await response.text(), blocks=text.replace(/\r/g,'').split(/\n\n+/), count=0;
       blocks.forEach(function(block){
@@ -394,7 +408,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;fo
     REPOS.forEach(function(r){r.loading=true});
     REPOS.forEach(async function(r,idx){
       try{
-        var res=await fetch(new URL('Packages',r.u).href,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);
+        var res=await fetch(repositoryFetchUrl(r.u,'Packages'),{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);
         var txt=await res.text(), blocks=txt.replace(/\r/g,'').split(/\n\n+/),count=0;
         blocks.forEach(function(block){
           var f={},last='';block.split('\n').forEach(function(line){if(/^\s/.test(line)&&last){f[last]+='\n'+line.trim();return}var m=line.match(/^([^:]+):\s*(.*)$/);if(m){last=m[1];f[last]=m[2]}});
