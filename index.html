@@ -316,7 +316,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;fo
     var allowed = target.origin === 'https://verback2308.github.io' &&
       target.pathname.indexOf('/repo/') === 0;
     if(CORS_WORKER_URL && allowed){
-      var workerBase = CORS_WORKER_URL.replace(/\\/+$/,'') + '/';
+      var workerBase = CORS_WORKER_URL.replace(/\/+$/,'') + '/';
       return new URL(target.pathname.slice('/repo/'.length) + target.search, workerBase).href;
     }
     return target.href;
