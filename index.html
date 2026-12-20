@@ -272,7 +272,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;fo
   </div>
 </div>
 
-<div class="dlg" id="dlg"><div class="dbox"><h3>Add Source</h3><p class="mu">Enter the URL of the source.</p><input id="surl" type="url" placeholder="https://" autocapitalize="off" autocorrect="off"><div class="drow"><button class="btn sec2" data-act="dcancel">Cancel</button><button class="btn" data-act="dadd">Add</button></div></div></div>
+<div class="dlg" id="dlg"><div class="dbox"><h3>Add Source</h3><p class="mu">Paste an HTTPS repository URL or a Sileo source link.</p><input id="surl" type="text" inputmode="url" placeholder="https://… or sileo://source/…" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="drow"><button class="btn sec2" data-act="dcancel">Cancel</button><button class="btn" data-act="dadd">Add</button></div></div></div>
 
 <div id="black"><span>&#xF8FF;</span><div class="pbar"><i id="pfill"></i></div></div>
 
@@ -314,11 +314,33 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;fo
   var S={tab:'featured',repo:null,q:'',inst:{boot:1,pm:1,loader:1},Q:[],detail:null};
 
 
+  function parseRepositoryInput(input){
+    var value=String(input||'').trim();
+    var prefix='sileo://source/';
+    if(value.slice(0,prefix.length).toLowerCase()===prefix){
+      value=value.slice(prefix.length).trim();
+      if(value&&!/^https?:\\/\\//i.test(value)){
+        try{value=decodeURIComponent(value)}catch(e){}
+      }
+    }
+    var url;
+    try{
+      url=new URL(value);
+      if(url.protocol!=='https:'&&url.protocol!=='http:')throw Error();
+      if(!url.hostname||url.username||url.password)throw Error();
+    }catch(e){
+      throw Error('Paste an HTTPS repository URL or a Sileo source link (sileo://source/https://…).');
+    }
+    url.hash='';
+    url.search='';
+    url.pathname=url.pathname.replace(/\\/+$/,'')+'/';
+    return url;
+  }
+
   async function addRepository(input){
     var url;
-    try{url=new URL(input);if(url.protocol!=='https:'&&url.protocol!=='http:')throw Error()}catch(e){alert('Enter a valid repository URL including https://');return}
-    var base=url.href.replace(/\/+$/,'')+'/', idx=REPOS.length;
-    if(REPOS.some(function(r){return r.u===base})){alert('That repository is already added.');return}
+    try{url=parseRepositoryInput(input)}catch(e){alert(e.message);return}
+    var base=url.href, idx=REPOS.length;
     var colors=['#14b8a6','#8b5cf6','#f59e0b','#ef4444','#3b82f6'];
     var repo={n:url.hostname,u:base,c:colors[idx%colors.length],loading:true};
     REPOS.push(repo);$('#dlg').classList.remove('on');S.tab='sources';S.repo=idx;render();
@@ -510,6 +532,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;fo
     else if(a==='done'){$('#modal').classList.remove('on');document.body.style.overflow=S.detail?'hidden':'';return}
     refresh();
   }
+
+  $('#surl').addEventListener('keydown',function(e){
+    if(e.key==='Enter'){
+      e.preventDefault();
+      addRepository($('#surl').value.trim());
+    }
+  });
 
   // Local-file import preview removed; sources are managed from the Sources tab.
   /*
