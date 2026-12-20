@@ -319,7 +319,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;fo
     var prefix='sileo://source/';
     if(value.slice(0,prefix.length).toLowerCase()===prefix){
       value=value.slice(prefix.length).trim();
-      if(value&&!/^https?:\\/\\//i.test(value)){
+      var lower=value.toLowerCase();
+      if(value&&lower.indexOf('https://')!==0&&lower.indexOf('http://')!==0){
         try{value=decodeURIComponent(value)}catch(e){}
       }
     }
@@ -333,7 +334,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;fo
     }
     url.hash='';
     url.search='';
-    url.pathname=url.pathname.replace(/\\/+$/,'')+'/';
+    while(url.pathname.length>1&&url.pathname.charAt(url.pathname.length-1)==='/'){
+      url.pathname=url.pathname.slice(0,-1);
+    }
+    if(url.pathname.charAt(url.pathname.length-1)!=='/')url.pathname+='/';
     return url;
   }
 
